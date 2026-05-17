@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light mode - warm cream/ivory inspired by Foodie */
+  --background: #faf8f5;
+  --background-alt: #f2ede6;
+  --foreground: #1a1410;
+  --foreground-muted: #5c4f40;
+  --accent: #c8873a;
+  --accent-hover: #a96d27;
+  --accent-light: #f4e4cc;
+  --accent-dark: #8b4f1a;
+  --border: #e2d8cc;
+  --border-dark: #c8b89c;
+  --card-bg: #ffffff;
+  --card-bg-alt: #faf6f0;
+  --nav-bg: #1e140a;
+  --nav-text: #f0e6d6;
+  --nav-text-muted: #c8b49a;
+  --tag-bg: #f4e4cc;
+  --tag-text: #8b4f1a;
+  --input-bg: #ffffff;
+  --input-border: #d4c4ac;
+  --shadow-color: rgba(200, 135, 58, 0.12);
+}
+
+.dark {
+  /* Dark mode - deep charcoal/espresso */
+  --background: #0f0b07;
+  --background-alt: #1a1208;
+  --foreground: #f0e6d6;
+  --foreground-muted: #b89a7a;
+  --accent: #e09948;
+  --accent-hover: #f0b060;
+  --accent-light: #2a1c08;
+  --accent-dark: #f4c080;
+  --border: #2e2015;
+  --border-dark: #3d2c18;
+  --card-bg: #1a1208;
+  --card-bg-alt: #241908;
+  --nav-bg: #0a0704;
+  --nav-text: #f0e6d6;
+  --nav-text-muted: #9a7a5a;
+  --tag-bg: #2a1c08;
+  --tag-text: #e09948;
+  --input-bg: #1a1208;
+  --input-border: #3d2c18;
+  --shadow-color: rgba(224, 153, 72, 0.08);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Decorative divider - Foodie style */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+}
+.divider-ornament::before,
+.divider-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent), transparent);
+}
+
+/* Accent underline for headings */
+.accent-underline {
+  position: relative;
+  display: inline-block;
+}
+.accent-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 60%;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Section label style - Foodie uses uppercase tracking */
+.section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px var(--shadow-color);
+}
+
+/* Tag style like Foodie menu items */
+.foodie-tag {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  border: 1px solid var(--accent-light);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: white;
 }
