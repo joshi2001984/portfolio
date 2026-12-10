@@ -21,7 +21,8 @@ const projects = [
     tech: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
     link: "https://hyve-topaz.vercel.app/",
     github: "https://github.com/joshi2001984",
-    media: { type: "video", url: "https://www.w3schools.com/html/mov_bbb.mp4" },
+    // media: { type: "video", url: "https://www.w3schools.com/html/mov_bbb.mp4" },
+    media: { type: "image", url: "/hyve.png" },
   },
   {
     title: "TRIPO",
@@ -30,7 +31,7 @@ const projects = [
     tech: ["Next.js", "Tailwind CSS", "Node.js", "Nodemailer"],
     link: "https://tripo-kohl.vercel.app/",
     github: "https://github.com/joshi2001984",
-    media: { type: "image", url: "/next.svg" },
+    media: { type: "image", url: "/tripo.png" },
   },
 ];
 

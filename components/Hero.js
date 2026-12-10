@@ -6,14 +6,14 @@ import Image from "next/image";
 
 export default function Hero() {
   const previewProjects = [
-    { title: "FOODIE", img: "/next.svg", link: "#projects" },
-    { title: "HYVE AI", img: "/next.svg", link: "#projects" },
-    { title: "TRIPO", img: "/next.svg", link: "#projects" },
+    { title: "FOODIE", img: "/foodie.png", link: "#projects" },
+    { title: "HYVE AI", img: "/hyve.png", link: "#projects" },
+    { title: "TRIPO", img: "/tripo.png", link: "#projects" },
   ];
 
   return (
     <section
-    id="home"
+      id="home"
       style={{
         position: "relative",
         minHeight: "100vh",
