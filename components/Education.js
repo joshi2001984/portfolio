@@ -4,32 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Calendar, MapPin } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-
-const education = [
-  {
-    degree: "Bachelor of Computer Applications (BCA)",
-    institution: "Govt. P.G. College, Ambala",
-    period: "2020 - 2023",
-    location: "Ambala, Haryana",
-    description:
-      "Completed undergraduate studies with a focus on computer applications, programming fundamentals, and database management.",
-  },
-  {
-    degree: "Senior Secondary (12th)",
-    institution: "BSEH",
-    period: "2019 - 2020",
-    location: "Haryana, India",
-    description:
-      "Completed higher secondary education with a focus on core academic subjects.",
-  },
-  {
-    degree: "Secondary (10th)",
-    institution: "BSEH",
-    period: "2018 - 2019",
-    location: "Haryana, India",
-    description: "Completed foundational secondary education.",
-  },
-];
+import { education } from "@/data/portfolio";
 
 function TimelineDot({ progress, threshold }) {
   const fillScale = useTransform(

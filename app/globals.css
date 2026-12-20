@@ -119,12 +119,28 @@
   background-color: var(--accent-hover);
 }
 
+.status-success {
+  color: #166534;
+}
+.dark .status-success {
+  color: #86efac;
+}
+
+.status-error {
+  color: #b91c1c;
+}
+.dark .status-error {
+  color: #fca5a5;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--background);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--accent);
   border-radius: 3px;

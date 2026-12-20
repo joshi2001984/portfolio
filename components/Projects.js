@@ -4,94 +4,7 @@ import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 import SectionHeading from "./SectionHeading";
-
-const featuredProjects = [
-  {
-    id: "project-foodie",
-    title: "FOODIE",
-    description:
-      "A Next.js-based restaurant website that allows users to explore menus and book tables online. Featuring SQL database integration and automated confirmation emails.",
-    tech: ["Next.js", "Node.js", "SQL", "Nodemailer", "Tailwind CSS"],
-    link: "https://foodie-delta-one.vercel.app/",
-    image: "/foodie.png",
-  },
-  {
-    id: "project-hyve-ai",
-    title: "HYVE AI",
-    description:
-      "A modern animated UI project featuring smooth transitions and responsive design to deliver an interactive and visually engaging user experience.",
-    tech: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
-    link: "https://hyve-topaz.vercel.app/",
-    image: "/hyve.png",
-  },
-  {
-    id: "project-tripo",
-    title: "TRIPO",
-    description:
-      "A Next.js-based travel website that generates personalized trip itineraries based on user journey details and sends the customized plan directly to their email.",
-    tech: ["Next.js", "Tailwind CSS", "Node.js", "Nodemailer"],
-    link: "https://tripo-kohl.vercel.app/",
-    image: "/tripo.png",
-  },
-];
-
-const liveProjects = [
-  {
-    company: "Ekarigar Technologies",
-    badge: "Current · Client & Internal Work",
-    items: [
-      {
-        title: "Insurance Web Platform",
-        type: "Web App",
-        summary:
-          "Built frontend and database-backed workflows for an insurance website using Next.js and SQL.",
-        tech: ["Next.js", "SQL"],
-      },
-      {
-        title: "Lead Management Mobile App",
-        type: "Mobile App",
-        summary:
-          "Implemented mobile app features for managing leads, including push notifications for timely updates.",
-        tech: ["Ionic", "Angular", "Push Notifications"],
-      },
-      {
-        title: "Real-Time Chat Mobile App",
-        type: "Mobile App",
-        summary:
-          "Developed the Ionic frontend interface for a real-time chat application.",
-        tech: ["Ionic"],
-      },
-      {
-        title: "Company Management Tool",
-        type: "Internal Tool",
-        summary:
-          "Contributed to internal operations features in CodeIgniter and handled live deployment on cPanel.",
-        tech: ["CodeIgniter", "cPanel"],
-      },
-    ],
-    note: "Additional delivery: client-facing WordPress website (Yoga studio).",
-  },
-  {
-    company: "Ziion Technology",
-    badge: "6 Months Training · Hands-On Work",
-    items: [
-      {
-        title: "Chatbot Interface",
-        type: "Frontend + DB",
-        summary:
-          "Built an interactive chatbot UI integrated with MongoDB for storing and handling conversations.",
-        tech: ["React.js", "MongoDB"],
-      },
-      {
-        title: "Company Website Frontend",
-        type: "Frontend",
-        summary:
-          "Contributed responsive UI pages and reusable components for the company website in React.js.",
-        tech: ["React.js"],
-      },
-    ],
-  },
-];
+import { featuredProjects, liveProjects } from "@/data/portfolio";
 
 export default function Projects() {
   return (
@@ -113,9 +26,8 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: index * 0.1 }}
-              className={`scroll-mt-28 flex flex-col items-center gap-10 lg:gap-16 ${
-                index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-              }`}
+              className={`scroll-mt-28 flex flex-col items-center gap-10 lg:gap-16 ${index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
+                }`}
             >
               {/* Media */}
               <div className="w-full lg:w-1/2 lg:shrink-0">

@@ -3,18 +3,13 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Code, Mail } from "lucide-react";
 import Image from "next/image";
-
-const previewProjects = [
-  { title: "FOODIE", img: "/foodie.png", link: "#project-foodie" },
-  { title: "HYVE AI", img: "/hyve.png", link: "#project-hyve-ai" },
-  { title: "TRIPO", img: "/tripo.png", link: "#project-tripo" },
-];
+import { previewProjects } from "@/data/portfolio";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--background)] pt-[100px]"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--background)] pt-[100px] pb-20"
     >
       {/* Decorative warm gradient blobs */}
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -121,17 +116,18 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
+      <motion.a
+        href="#about"
+        aria-label="Scroll to About section"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1 }}
-        className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 animate-bounce md:block"
-        aria-hidden="true"
+        className="group absolute bottom-6 left-1/2 hidden -translate-x-1/2 animate-bounce md:block"
       >
-        <div className="flex h-10 w-6 justify-center rounded-xl border-2 border-[var(--border-dark)] p-1.5">
+        <div className="flex h-10 w-6 justify-center rounded-xl border-2 border-[var(--border-dark)] p-1.5 transition-colors group-hover:border-[var(--accent)]">
           <div className="h-2 w-1 rounded-sm bg-[var(--accent)]" />
         </div>
-      </motion.div>
+      </motion.a>
     </section>
   );
 }

@@ -2,54 +2,7 @@
 
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
-
-const snapshot = [
-  {
-    label: "Current Role",
-    title: "Junior MERN Stack Developer",
-    meta: "Ekarigar Technologies, Noida · 1.5 Years",
-    primary: true,
-  },
-  {
-    label: "Core Stack",
-    title: "MERN, Next.js & SQL",
-    meta: "React.js · Node.js · Express.js · MongoDB · SQL",
-    primary: false,
-  },
-  {
-    label: "Status",
-    title: "Open to Opportunities",
-    meta: "Full-stack & frontend roles · Collaborations",
-    primary: false,
-  },
-];
-
-const capabilities = [
-  {
-    title: "Full-Stack Web Apps",
-    description:
-      "End-to-end applications built with Next.js, React.js, Node.js, and Express.js—from responsive forms to server logic and email workflows.",
-    tags: ["Next.js", "React.js", "Node.js", "Nodemailer"],
-  },
-  {
-    title: "Modern UI & Interactions",
-    description:
-      "Clean, mobile-first interfaces with smooth scroll animations, accessible layouts, and reusable component architecture.",
-    tags: ["Tailwind CSS", "Framer Motion", "GSAP", "Redux"],
-  },
-  {
-    title: "APIs & Databases",
-    description:
-      "RESTful API integration paired with structured relational schemas and flexible NoSQL data models for reliable production apps.",
-    tags: ["REST APIs", "SQL", "MongoDB", "Mongoose"],
-  },
-  {
-    title: "Production & Client Delivery",
-    description:
-      "Hands-on experience shipping client sites, deploying to Vercel and cPanel, collaborating via Git, and adapting across project stacks.",
-    tags: ["GitHub", "Postman", "Vercel", "cPanel"],
-  },
-];
+import { snapshot, capabilities } from "@/data/portfolio";
 
 export default function About() {
   return (
