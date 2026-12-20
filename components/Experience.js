@@ -7,7 +7,7 @@ const experiences = [
   {
     title: "Junior MERN Stack Developer",
     company: "Ekarigar Technologies, Noida",
-    period: "1 Year",
+    period: "1 Year 6 Months",
     description:
       "Contributing to full-stack web development using MongoDB, Express, React, and Node.js. Focused on building scalable and maintainable web solutions.",
     icon: <Briefcase className="w-5 h-5" />,
