@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import ThemeToggle from "./ThemeToggle";
 import { FileText } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -21,192 +21,128 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return (
-    <header style={{
-      position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
-      transition: "all 0.3s ease",
-      background: isScrolled ? "rgba(14, 10, 5, 0.96)" : "var(--nav-bg)",
-      backdropFilter: isScrolled ? "blur(12px)" : "none",
-      borderBottom: isScrolled ? "1px solid rgba(200,135,58,0.25)" : "1px solid rgba(200,135,58,0.12)",
-      padding: isScrolled ? "14px 0" : "20px 0",
-      boxShadow: isScrolled ? "0 4px 24px rgba(0,0,0,0.4)" : "none",
-    }}>
-      <div style={{
-        maxWidth: "1280px", margin: "0 auto", padding: "0 24px",
-        display: "flex", alignItems: "center", justifyContent: "space-between",
-      }}>
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileMenuOpen]);
 
-        {/* Logo */}
-        <Link href="/" style={{ textDecoration: "none" }}>
-          <span style={{
-            fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", fontWeight: 700,
-            color: "var(--nav-text)", letterSpacing: "0.08em",
-            display: "flex", alignItems: "center", gap: "2px",
-          }}>
-            <span style={{ color: "var(--accent)" }}>M</span>AYA
-          </span>
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "border-b border-[rgba(200,135,58,0.25)] bg-[rgba(14,10,5,0.96)] py-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.4)] backdrop-blur-md"
+          : "border-b border-[rgba(200,135,58,0.12)] bg-[var(--nav-bg)] py-5"
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
+        <Link
+          href="/"
+          className="font-serif text-2xl font-bold tracking-[0.08em] text-[var(--nav-text)] no-underline"
+        >
+          <span className="text-[var(--accent)]">M</span>AYA
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex" style={{ alignItems: "center", gap: "32px" }}>
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
           {navLinks.map((link) => (
-            <a key={link.name} href={link.href} style={{
-              fontFamily: "'DM Sans', sans-serif", fontSize: "0.85rem", fontWeight: 500,
-              color: "var(--nav-text-muted)", textDecoration: "none",
-              letterSpacing: "0.05em", transition: "color 0.2s", textTransform: "uppercase",
-            }}
-              onMouseEnter={e => (e.currentTarget.style.color = "var(--accent)")}
-              onMouseLeave={e => (e.currentTarget.style.color = "var(--nav-text-muted)")}
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-[0.85rem] font-medium uppercase tracking-[0.05em] text-[var(--nav-text-muted)] no-underline transition-colors hover:text-[var(--accent)]"
             >
               {link.name}
             </a>
           ))}
-          <div style={{
-            display: "flex", alignItems: "center", gap: "16px",
-            paddingLeft: "24px", borderLeft: "1px solid rgba(200,135,58,0.3)",
-          }}>
-            <a href="/MAYA_Resume.pdf" target="_blank" rel="noopener noreferrer" style={{
-              display: "flex", alignItems: "center", gap: "8px",
-              padding: "8px 20px", background: "var(--accent)", color: "#fff",
-              borderRadius: "4px", fontSize: "0.8rem", fontWeight: 600,
-              textDecoration: "none", letterSpacing: "0.06em", textTransform: "uppercase",
-              transition: "background 0.2s, transform 0.15s",
-            }}
-              onMouseEnter={e => { e.currentTarget.style.background = "var(--accent-hover)"; e.currentTarget.style.transform = "translateY(-1px)"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "var(--accent)"; e.currentTarget.style.transform = "translateY(0)"; }}
+          <div className="flex items-center gap-4 border-l border-[rgba(200,135,58,0.3)] pl-6">
+            <a
+              href="/MAYA_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-accent flex items-center gap-2 rounded px-5 py-2 text-[0.8rem] font-semibold uppercase tracking-[0.06em] no-underline hover:-translate-y-0.5"
             >
               <FileText size={14} />
               Resume
             </a>
-            {/* ThemeToggle — desktop nav only */}
             <ThemeToggle />
           </div>
         </nav>
 
-        {/* Mobile — Foodie-style animated 3-line hamburger, NO ThemeToggle */}
-        <div className="flex lg:hidden" style={{ alignItems: "center" }}>
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle Menu"
-            style={{
-              background: "none", border: "none", cursor: "pointer",
-              padding: "6px", display: "flex", flexDirection: "column",
-              justifyContent: "center", alignItems: "center",
-              gap: "5px", width: "36px", height: "36px",
-            }}
-          >
-            <span style={{
-              display: "block", width: "22px", height: "2px",
-              background: "var(--nav-text)", borderRadius: "2px",
-              transition: "transform 0.3s ease",
-              transform: isMobileMenuOpen ? "translateY(7px) rotate(45deg)" : "none",
-            }} />
-            <span style={{
-              display: "block", width: "22px", height: "2px",
-              background: "var(--nav-text)", borderRadius: "2px",
-              transition: "opacity 0.3s ease",
-              opacity: isMobileMenuOpen ? 0 : 1,
-            }} />
-            <span style={{
-              display: "block", width: "22px", height: "2px",
-              background: "var(--nav-text)", borderRadius: "2px",
-              transition: "transform 0.3s ease",
-              transform: isMobileMenuOpen ? "translateY(-7px) rotate(-45deg)" : "none",
-            }} />
-          </button>
-        </div>
+        {/* Mobile Hamburger */}
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+          aria-label="Toggle Menu"
+          aria-expanded={isMobileMenuOpen}
+          className="flex h-9 w-9 cursor-pointer flex-col items-center justify-center gap-[5px] border-0 bg-transparent p-1.5 lg:hidden"
+        >
+          <span
+            className={`block h-0.5 w-[22px] rounded-sm bg-[var(--nav-text)] transition-transform duration-300 ${
+              isMobileMenuOpen ? "translate-y-[7px] rotate-45" : ""
+            }`}
+          />
+          <span
+            className={`block h-0.5 w-[22px] rounded-sm bg-[var(--nav-text)] transition-opacity duration-300 ${
+              isMobileMenuOpen ? "opacity-0" : ""
+            }`}
+          />
+          <span
+            className={`block h-0.5 w-[22px] rounded-sm bg-[var(--nav-text)] transition-transform duration-300 ${
+              isMobileMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
+            }`}
+          />
+        </button>
       </div>
 
-      {/* Mobile Slide-in Panel (left -> right) */}
+      {/* Mobile Slide-in Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
-            {/* Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              style={{
-                position: "fixed",
-                inset: 0,
-                background: "rgba(0,0,0,0.35)",
-                zIndex: 40,
-              }}
+              className="fixed inset-0 z-40 bg-black/35 lg:hidden"
             />
-
-            {/* Panel */}
             <motion.aside
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "tween", duration: 0.28 }}
-              style={{
-                position: "fixed",
-                top: 0,
-                left: 0,
-                height: "100vh",
-                width: "85%",
-                maxWidth: "420px",
-                background: "var(--nav-bg)",
-                zIndex: 50,
-                boxShadow: "8px 0 32px rgba(0,0,0,0.4)",
-                paddingTop: "80px",
-              }}
+              className="fixed top-0 left-0 z-50 h-screen w-[85%] max-w-[420px] bg-[var(--nav-bg)] pt-20 shadow-[8px_0_32px_rgba(0,0,0,0.4)] lg:hidden"
             >
-              <div style={{ maxWidth: "380px", margin: "0 24px" }}>
-                <motion.ul
-                  initial="hidden"
-                  animate="show"
-                  exit="hidden"
-                  variants={{
-                    show: { transition: { staggerChildren: 0.06, delayChildren: 0.06 } },
-                    hidden: {},
-                  }}
-                  style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "6px" }}
-                >
+              <div className="mx-6 max-w-[380px]">
+                <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
                   {navLinks.map((link) => (
-                    <motion.li
-                      key={link.name}
-                      variants={{ hidden: { opacity: 0, x: -20 }, show: { opacity: 1, x: 0 } }}
-                      style={{ marginBottom: "4px" }}
-                    >
+                    <li key={link.name} className="mb-1">
                       <a
                         href={link.href}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        style={{
-                          display: "block",
-                          padding: "18px 12px",
-                          fontFamily: "'DM Sans', sans-serif",
-                          fontSize: "1rem",
-                          fontWeight: 600,
-                          color: "var(--nav-text)",
-                          textDecoration: "none",
-                          textTransform: "uppercase",
-                          letterSpacing: "0.12em",
-                        }}
-                        onMouseEnter={e => (e.currentTarget.style.color = "var(--accent)")}
-                        onMouseLeave={e => (e.currentTarget.style.color = "var(--nav-text)")}
+                        className="block px-3 py-4.5 text-base font-semibold uppercase tracking-[0.12em] text-[var(--nav-text)] no-underline transition-colors hover:text-[var(--accent)]"
                       >
                         {link.name}
                       </a>
-                    </motion.li>
+                    </li>
                   ))}
-                </motion.ul>
+                </ul>
 
-                <div style={{ display: "flex", gap: "12px", alignItems: "center", marginTop: "28px" }}>
-                  <a href="/MAYA_Resume.pdf" target="_blank" rel="noopener noreferrer" style={{
-                    flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
-                    gap: "8px", padding: "12px", background: "var(--accent)", color: "#fff",
-                    borderRadius: "6px", fontSize: "0.95rem", fontWeight: 700,
-                    textDecoration: "none", letterSpacing: "0.08em", textTransform: "uppercase",
-                  }}>
+                <div className="mt-7 flex items-center gap-3">
+                  <a
+                    href="/MAYA_Resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-accent flex flex-1 items-center justify-center gap-2 rounded-md p-3 text-[0.95rem] font-bold uppercase tracking-[0.08em] no-underline"
+                  >
                     <FileText size={16} />
                     Resume
                   </a>

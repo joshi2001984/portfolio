@@ -1,340 +1,249 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Code } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import Image from "next/image";
+import SectionHeading from "./SectionHeading";
 
-const projects = [
+const featuredProjects = [
   {
+    id: "project-foodie",
     title: "FOODIE",
     description:
       "A Next.js-based restaurant website that allows users to explore menus and book tables online. Featuring SQL database integration and automated confirmation emails.",
     tech: ["Next.js", "Node.js", "SQL", "Nodemailer", "Tailwind CSS"],
     link: "https://foodie-delta-one.vercel.app/",
-    github: "https://github.com/joshi2001984",
-    media: { type: "image", url: "/foodie.png" },
+    image: "/foodie.png",
   },
   {
+    id: "project-hyve-ai",
     title: "HYVE AI",
     description:
       "A modern animated UI project featuring smooth transitions and responsive design to deliver an interactive and visually engaging user experience.",
     tech: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
     link: "https://hyve-topaz.vercel.app/",
-    github: "https://github.com/joshi2001984",
-    // media: { type: "video", url: "https://www.w3schools.com/html/mov_bbb.mp4" },
-    media: { type: "image", url: "/hyve.png" },
+    image: "/hyve.png",
   },
   {
+    id: "project-tripo",
     title: "TRIPO",
     description:
       "A Next.js-based travel website that generates personalized trip itineraries based on user journey details and sends the customized plan directly to their email.",
     tech: ["Next.js", "Tailwind CSS", "Node.js", "Nodemailer"],
     link: "https://tripo-kohl.vercel.app/",
-    github: "https://github.com/joshi2001984",
-    media: { type: "image", url: "/tripo.png" },
+    image: "/tripo.png",
   },
 ];
 
 const liveProjects = [
-  "Contributed to a company website development using React.js (Frontend).",
-  "Worked on a chatbot interface project using React.js and MongoDB.",
-  "Developed and delivered a client-based WordPress Yoga Website.",
-  "Contributed to a company management tool using CodeIgniter and deployed it on cPanel.",
-  "Worked on a lead management mobile app using Ionic + Angular.",
-  "Contributed to an insurance-related website using Next.js with SQL database.",
+  {
+    company: "Ekarigar Technologies",
+    badge: "Current · Client & Internal Work",
+    items: [
+      {
+        title: "Insurance Web Platform",
+        type: "Web App",
+        summary:
+          "Built frontend and database-backed workflows for an insurance website using Next.js and SQL.",
+        tech: ["Next.js", "SQL"],
+      },
+      {
+        title: "Lead Management Mobile App",
+        type: "Mobile App",
+        summary:
+          "Implemented mobile app features for managing leads, including push notifications for timely updates.",
+        tech: ["Ionic", "Angular", "Push Notifications"],
+      },
+      {
+        title: "Real-Time Chat Mobile App",
+        type: "Mobile App",
+        summary:
+          "Developed the Ionic frontend interface for a real-time chat application.",
+        tech: ["Ionic"],
+      },
+      {
+        title: "Company Management Tool",
+        type: "Internal Tool",
+        summary:
+          "Contributed to internal operations features in CodeIgniter and handled live deployment on cPanel.",
+        tech: ["CodeIgniter", "cPanel"],
+      },
+    ],
+    note: "Additional delivery: client-facing WordPress website (Yoga studio).",
+  },
+  {
+    company: "Ziion Technology",
+    badge: "6 Months Training · Hands-On Work",
+    items: [
+      {
+        title: "Chatbot Interface",
+        type: "Frontend + DB",
+        summary:
+          "Built an interactive chatbot UI integrated with MongoDB for storing and handling conversations.",
+        tech: ["React.js", "MongoDB"],
+      },
+      {
+        title: "Company Website Frontend",
+        type: "Frontend",
+        summary:
+          "Contributed responsive UI pages and reusable components for the company website in React.js.",
+        tech: ["React.js"],
+      },
+    ],
+  },
 ];
 
 export default function Projects() {
   return (
-    <section
-      id="projects"
-      style={{ padding: "96px 0", background: "var(--background-alt)" }}
-    >
-      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
-        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            style={{ textAlign: "center", marginBottom: "64px" }}
-          >
-            <span style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: "0.72rem",
-              fontWeight: 600,
-              letterSpacing: "0.22em",
-              textTransform: "uppercase",
-              color: "var(--accent)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "10px",
-              marginBottom: "16px",
-            }}>
-              <span style={{ width: "28px", height: "1px", background: "var(--accent)", display: "inline-block" }} />
-              Selected Work
-              <span style={{ width: "28px", height: "1px", background: "var(--accent)", display: "inline-block" }} />
-            </span>
-            <h2 style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: "clamp(2rem, 4vw, 3rem)",
-              fontWeight: 700,
-              color: "var(--foreground)",
-              letterSpacing: "-0.01em",
-            }}>
-              Featured Projects
-            </h2>
-            <div style={{ width: "60px", height: "3px", background: "var(--accent)", margin: "16px auto 0", borderRadius: "2px" }} />
-            <p style={{ color: "var(--foreground-muted)", maxWidth: "500px", margin: "20px auto 0", lineHeight: 1.7 }}>
-              A selection of my recent work, showcasing full-stack capabilities, modern UI/UX, and complex logic.
-            </p>
-          </motion.div>
+    <section id="projects" className="bg-[var(--background-alt)] py-24">
+      <div className="mx-auto max-w-[1100px] px-6">
+        <SectionHeading
+          label="Selected Work"
+          title="Featured Projects"
+          description="A selection of my recent work, showcasing full-stack capabilities, modern UI/UX, and complex logic."
+        />
 
-          {/* Projects List */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "80px", marginBottom: "80px" }}>
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: index * 0.1 }}
-                style={{
-                  display: "flex",
-                  flexDirection: index % 2 === 0 ? "row" : "row-reverse",
-                  gap: "64px",
-                  alignItems: "center",
-                }}
-                className="project-row"
-              >
-                {/* Media */}
-                <div style={{ flex: "0 0 50%" }} className="project-media">
-                  <div style={{
-                    position: "relative",
-                    aspectRatio: "16/9",
-                    borderRadius: "8px",
-                    overflow: "hidden",
-                    background: "var(--card-bg)",
-                    border: "1px solid var(--border)",
-                    boxShadow: "0 8px 32px rgba(0,0,0,0.12)",
-                  }}>
-                    {project.media.type === "video" ? (
-                      <video
-                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                      >
-                        <source src={project.media.url} type="video/mp4" />
-                      </video>
-                    ) : (
-                      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        <Image
-                          src={project.media.url}
-                          alt={project.title}
-                          fill
-                          style={{ objectFit: "contain", padding: "48px", opacity: 0.4, transition: "opacity 0.4s" }}
-                        />
-                      </div>
-                    )}
-                    {/* Decorative corner accent */}
-                    <div style={{
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
-                      width: "40px",
-                      height: "40px",
-                      borderTop: "3px solid var(--accent)",
-                      borderLeft: "3px solid var(--accent)",
-                    }} />
-                    <div style={{
-                      position: "absolute",
-                      bottom: 0,
-                      right: 0,
-                      width: "40px",
-                      height: "40px",
-                      borderBottom: "3px solid var(--accent)",
-                      borderRight: "3px solid var(--accent)",
-                    }} />
+        {/* Featured Projects */}
+        <div className="mb-20 flex flex-col gap-20">
+          {featuredProjects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              id={project.id}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: index * 0.1 }}
+              className={`scroll-mt-28 flex flex-col items-center gap-10 lg:gap-16 ${
+                index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
+              }`}
+            >
+              {/* Media */}
+              <div className="w-full lg:w-1/2 lg:shrink-0">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative block aspect-video overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card-bg)] shadow-[0_8px_32px_rgba(0,0,0,0.12)]"
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute top-0 left-0 h-10 w-10 border-t-[3px] border-l-[3px] border-[var(--accent)]" />
+                  <span className="pointer-events-none absolute right-0 bottom-0 h-10 w-10 border-r-[3px] border-b-[3px] border-[var(--accent)]" />
+                </a>
+              </div>
+
+              {/* Content */}
+              <div className="flex flex-1 flex-col gap-5">
+                <div>
+                  <span className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+                    Project 0{index + 1}
+                  </span>
+                  <h3 className="mt-2 mb-3 font-serif text-[clamp(1.5rem,3vw,2.2rem)] font-bold tracking-[-0.01em] text-[var(--foreground)]">
+                    {project.title}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((t) => (
+                      <span key={t} className="tech-tag">
+                        {t}
+                      </span>
+                    ))}
                   </div>
                 </div>
+                <p className="text-[0.95rem] leading-[1.75] text-[var(--foreground-muted)]">
+                  {project.description}
+                </p>
+                <div className="flex items-center gap-5 pt-2">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[0.85rem] font-semibold tracking-[0.04em] text-[var(--foreground)] no-underline transition-colors hover:text-[var(--accent)]"
+                  >
+                    <ExternalLink size={16} />
+                    Live Demo
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
-                {/* Content */}
-                <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "20px" }}>
-                  <div>
-                    <span style={{
-                      fontFamily: "'DM Sans', sans-serif",
-                      fontSize: "0.72rem",
-                      fontWeight: 600,
-                      letterSpacing: "0.22em",
-                      textTransform: "uppercase",
-                      color: "var(--accent)",
-                    }}>
-                      Project 0{index + 1}
-                    </span>
-                    <h3 style={{
-                      fontFamily: "'Playfair Display', serif",
-                      fontSize: "clamp(1.5rem, 3vw, 2.2rem)",
-                      fontWeight: 700,
-                      color: "var(--foreground)",
-                      letterSpacing: "-0.01em",
-                      marginTop: "8px",
-                      marginBottom: "12px",
-                    }}>
-                      {project.title}
-                    </h3>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          style={{
-                            fontSize: "0.75rem",
-                            fontWeight: 500,
-                            padding: "4px 10px",
-                            background: "var(--tag-bg)",
-                            color: "var(--tag-text)",
-                            border: "1px solid var(--accent-light)",
-                            borderRadius: "4px",
-                          }}
-                        >
-                          {t}
+        {/* Client & Company Work */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <span className="section-label mb-3">
+            <span className="inline-block h-px w-7 bg-[var(--accent)]" />
+            Production Experience
+          </span>
+          <h3 className="mb-8 font-serif text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-[-0.01em] text-[var(--foreground)]">
+            Client &amp; Company Work
+          </h3>
+
+          <div className="space-y-10">
+            {liveProjects.map((group) => (
+              <div key={group.company}>
+                <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+                  <h4 className="font-serif text-[1.2rem] font-bold text-[var(--foreground)]">
+                    {group.company}
+                  </h4>
+                  <span className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                    {group.badge}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {group.items.map((item, idx) => (
+                    <div
+                      key={item.title}
+                      className="card-surface flex h-full flex-col p-6 hover:-translate-y-0.5 hover:bg-[var(--card-bg-alt)]"
+                    >
+                      <div className="mb-3 flex items-center justify-between gap-3">
+                        <span className="font-serif text-lg font-bold text-[var(--accent)]">
+                          {String(idx + 1).padStart(2, "0")}
                         </span>
-                      ))}
+                        <span className="rounded-sm border border-[var(--border)] bg-[var(--background-alt)] px-2.5 py-0.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[var(--foreground-muted)]">
+                          {item.type}
+                        </span>
+                      </div>
+
+                      <h5 className="mb-2 font-serif text-[1.1rem] font-semibold text-[var(--foreground)]">
+                        {item.title}
+                      </h5>
+
+                      <p className="mb-4 flex-1 text-[0.88rem] leading-[1.7] text-[var(--foreground-muted)]">
+                        {item.summary}
+                      </p>
+
+                      <div className="mt-auto flex flex-wrap gap-1.5">
+                        {item.tech.map((t) => (
+                          <span key={t} className="tech-tag">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                  <p style={{ color: "var(--foreground-muted)", lineHeight: 1.75, fontSize: "0.95rem" }}>
-                    {project.description}
-                  </p>
-                  <div style={{ display: "flex", alignItems: "center", gap: "20px", paddingTop: "8px" }}>
-                    {/* <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "8px",
-                        fontSize: "0.85rem",
-                        fontWeight: 600,
-                        color: "var(--foreground)",
-                        textDecoration: "none",
-                        letterSpacing: "0.04em",
-                        transition: "color 0.2s",
-                      }}
-                      onMouseEnter={e => (e.currentTarget.style.color = "var(--accent)")}
-                      onMouseLeave={e => (e.currentTarget.style.color = "var(--foreground)")}
-                    >
-                      <Code size={16} />
-                      Source Code
-                    </a> */}
-                    <a
-                      href={project.link}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "8px",
-                        fontSize: "0.85rem",
-                        fontWeight: 600,
-                        color: "var(--foreground)",
-                        textDecoration: "none",
-                        letterSpacing: "0.04em",
-                        transition: "color 0.2s",
-                      }}
-                      onMouseEnter={e => (e.currentTarget.style.color = "var(--accent)")}
-                      onMouseLeave={e => (e.currentTarget.style.color = "var(--foreground)")}
-                    >
-                      <ExternalLink size={16} />
-                      Live Demo
-                    </a>
-                  </div>
+                  ))}
                 </div>
-              </motion.div>
+
+                {group.note && (
+                  <p className="mt-3 text-xs italic text-[var(--foreground-muted)]">
+                    {group.note}
+                  </p>
+                )}
+              </div>
             ))}
           </div>
-
-          {/* Other Contributions */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div style={{ marginBottom: "16px" }}>
-              <span style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "0.72rem",
-                fontWeight: 600,
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                color: "var(--accent)",
-              }}>
-                More Work
-              </span>
-            </div>
-            <h3 style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: "1.5rem",
-              fontWeight: 700,
-              color: "var(--foreground)",
-              marginBottom: "28px",
-            }}>
-              Other Contributions
-            </h3>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "16px" }} className="contributions-grid">
-              {liveProjects.map((item, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    padding: "18px 20px",
-                    borderRadius: "6px",
-                    border: "1px solid var(--border)",
-                    background: "var(--card-bg)",
-                    transition: "border-color 0.2s, background 0.2s",
-                    display: "flex",
-                    gap: "12px",
-                    alignItems: "flex-start",
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = "var(--accent)";
-                    e.currentTarget.style.background = "var(--card-bg-alt)";
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = "var(--border)";
-                    e.currentTarget.style.background = "var(--card-bg)";
-                  }}
-                >
-                  <span style={{ color: "var(--accent)", fontWeight: 700, fontFamily: "'Playfair Display', serif", flexShrink: 0, marginTop: "2px" }}>
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <p style={{ fontSize: "0.85rem", color: "var(--foreground-muted)", lineHeight: 1.65 }}>{item}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
-      <style>{`
-        @media (max-width: 1024px) {
-          .project-row {
-            flex-direction: column !important;
-          }
-          .project-media {
-            width: 100% !important;
-            flex: none !important;
-          }
-        }
-        @media (max-width: 768px) {
-          .contributions-grid { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width: 480px) {
-          .contributions-grid { grid-template-columns: 1fr !important; }
-        }
-        @media (min-width: 481px) and (max-width: 768px) {
-          .contributions-grid { grid-template-columns: 1fr 1fr !important; }
-        }
-      `}</style>
     </section>
   );
 }
