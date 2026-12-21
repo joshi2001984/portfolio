@@ -215,7 +215,7 @@ export default function Contact() {
 
         <div className="border-t border-[var(--border)] py-6 text-center">
           <p className="text-[0.82rem] text-[var(--foreground-muted)]">
-            © 2026 Maya. Built with Next.js, Tailwind CSS &amp; Framer Motion.
+            © {new Date().getFullYear()} Maya Joshi. All rights reserved.
           </p>
         </div>
       </div>
