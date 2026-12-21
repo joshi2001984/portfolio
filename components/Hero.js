@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Code, Mail } from "lucide-react";
 import Image from "next/image";
-import { previewProjects } from "@/data/portfolio";
+import { EMAIL, GITHUB_URL, featuredProjects } from "@/data/portfolio";
 
 export default function Hero() {
   return (
@@ -61,7 +61,7 @@ export default function Hero() {
 
               <div className="flex items-center gap-3">
                 <a
-                  href="https://github.com/joshi2001984"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
@@ -70,7 +70,7 @@ export default function Hero() {
                   <Code size={18} />
                 </a>
                 <a
-                  href="mailto:joshimaya984@gmail.com"
+                  href={`mailto:${EMAIL}`}
                   aria-label="Email"
                   className="flex items-center justify-center rounded border border-[var(--border-dark)] bg-[var(--card-bg)] p-3.5 text-[var(--foreground-muted)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
@@ -87,10 +87,10 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="hidden grid-cols-2 gap-4 lg:grid"
           >
-            {previewProjects.map((project, idx) => (
+            {featuredProjects.map((project, idx) => (
               <a
-                key={project.title}
-                href={project.link}
+                key={project.id}
+                href={`#${project.id}`}
                 className={`group relative block overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card-bg-alt)] no-underline transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_20px_48px_var(--shadow-color)] ${
                   idx === 0 ? "col-span-2 aspect-[21/9]" : "aspect-[4/3]"
                 }`}
@@ -102,7 +102,7 @@ export default function Hero() {
                   <p className="mt-1 text-[0.8rem] text-white/70">View Project →</p>
                 </div>
                 <Image
-                  src={project.img}
+                  src={project.image}
                   alt={`${project.title} preview`}
                   fill
                   sizes={idx === 0 ? "45vw" : "22vw"}

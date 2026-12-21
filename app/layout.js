@@ -2,6 +2,7 @@ import { Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
+import { SITE_URL } from "@/data/portfolio";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -18,6 +19,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Maya Joshi — MERN Stack Developer",
   description:
     "Portfolio of Maya Joshi, a MERN Stack & Next.js Developer building responsive full-stack web applications.",
@@ -26,6 +28,14 @@ export const metadata = {
     description:
       "Full-stack web applications built with MongoDB, Express.js, React.js, Next.js, Node.js, and SQL.",
     type: "website",
+    url: "/",
+    siteName: "Maya Joshi",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Maya Joshi — MERN Stack Developer",
+    description:
+      "Full-stack web applications built with MongoDB, Express.js, React.js, Next.js, Node.js, and SQL.",
   },
 };
 

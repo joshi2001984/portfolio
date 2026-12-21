@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Code, ExternalLink, Mail, Phone } from "lucide-react";
 import { contactInfo } from "@/data/portfolio";
+import SectionHeading from "./SectionHeading";
 
 const icons = {
   mail: Mail,
@@ -15,21 +16,38 @@ const icons = {
 const fields = [
   { name: "name", label: "Name", type: "text", placeholder: "Your name", required: true, half: true },
   { name: "email", label: "Email", type: "email", placeholder: "Your email", required: true, half: true },
-  { name: "subject", label: "Subject", type: "text", placeholder: "Subject", required: false },
+  { name: "phone", label: "Phone", type: "tel", placeholder: "Your phone number", required: false, half: true },
+  { name: "subject", label: "Subject", type: "text", placeholder: "Subject", required: false, half: true },
   { name: "message", label: "Message", type: "textarea", placeholder: "Your message...", required: true },
 ];
+
+const INITIAL_FORM = {
+  name: "",
+  email: "",
+  phone: "",
+  subject: "",
+  message: "",
+  website: "",
+};
 
 const inputClass =
   "w-full rounded-md border border-[var(--input-border)] bg-[var(--input-bg)] px-4 py-3 text-[0.9rem] text-[var(--foreground)] outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-light)]";
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", website: "" });
+  const [form, setForm] = useState(INITIAL_FORM);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState(null);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    if (status) setStatus(null);
   };
+
+  useEffect(() => {
+    if (status?.type !== "success") return;
+    const timer = setTimeout(() => setStatus(null), 5000);
+    return () => clearTimeout(timer);
+  }, [status]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -48,7 +66,7 @@ export default function Contact() {
         throw new Error(data.error || "Failed to send message.");
       }
 
-      setForm({ name: "", email: "", subject: "", message: "", website: "" });
+      setForm(INITIAL_FORM);
       setStatus({ type: "success", text: "Message sent! I'll get back to you soon." });
     } catch (err) {
       setStatus({ type: "error", text: err.message || "Something went wrong. Please try again." });
@@ -70,18 +88,12 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="section-label mb-4">
-              <span className="inline-block h-px w-7 bg-[var(--accent)]" />
-              Get In Touch
-            </span>
-            <h2 className="mb-5 font-serif text-[clamp(2rem,4vw,3rem)] font-bold tracking-[-0.01em] text-[var(--foreground)]">
-              Let&apos;s Connect
-            </h2>
-            <p className="mb-12 max-w-[420px] leading-[1.75] text-[var(--foreground-muted)]">
-              I&apos;m currently open to new opportunities and collaborations.
-              Whether you have a question or just want to say hi, I&apos;ll try
-              my best to get back to you!
-            </p>
+            <SectionHeading
+              align="left"
+              label="Get In Touch"
+              title="Let's Connect"
+              description="I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, I'll try my best to get back to you!"
+            />
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {contactInfo.map(({ icon, label, value, href, external }) => {
@@ -147,6 +159,11 @@ export default function Contact() {
                     className="text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-[var(--foreground-muted)]"
                   >
                     {label}
+                    {!required && (
+                      <span className="ml-1.5 font-normal normal-case tracking-normal opacity-75">
+                        (optional)
+                      </span>
+                    )}
                   </label>
                   {type === "textarea" ? (
                     <textarea

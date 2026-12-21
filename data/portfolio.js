@@ -1,4 +1,11 @@
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const EMAIL = "joshimaya984@gmail.com";
+export const GITHUB_URL = "https://github.com/joshi2001984";
 
 export const navLinks = [
   { name: "Home", href: "#home" },
@@ -8,12 +15,6 @@ export const navLinks = [
   { name: "Education", href: "#education" },
   { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
-];
-
-export const previewProjects = [
-  { title: "FOODIE", img: "/foodie.png", link: "#project-foodie" },
-  { title: "HYVE AI", img: "/hyve.png", link: "#project-hyve-ai" },
-  { title: "TRIPO", img: "/tripo.png", link: "#project-tripo" },
 ];
 
 export const snapshot = [
@@ -234,7 +235,7 @@ export const contactInfo = [
     icon: "code",
     label: "GitHub",
     value: "github.com/joshi2001984",
-    href: "https://github.com/joshi2001984",
+    href: GITHUB_URL,
     external: true,
   },
 ];
