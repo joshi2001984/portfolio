@@ -135,12 +135,25 @@ export default function Projects() {
                         {item.summary}
                       </p>
 
-                      <div className="mt-auto flex flex-wrap gap-1.5">
-                        {item.tech.map((t) => (
-                          <span key={t} className="tech-tag">
-                            {t}
-                          </span>
-                        ))}
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.tech.map((t) => (
+                            <span key={t} className="tech-tag">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                        {item.link && (
+                          <a
+                            href={item.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex shrink-0 items-center gap-1.5 text-[0.8rem] font-semibold text-[var(--accent)] no-underline transition-opacity hover:opacity-80"
+                          >
+                            Visit Site
+                            <ExternalLink size={14} />
+                          </a>
+                        )}
                       </div>
                     </div>
                   ))}

@@ -165,57 +165,58 @@ export const featuredProjects = [
 
 export const liveProjects = [
   {
-    company: "Ekarigar Technologies",
-    badge: "Current · Client & Internal Work",
+    company: "E-karigar Technologies",
+    badge: "08/2025 - Present · Client & Internal Work",
     items: [
       {
-        title: "Insurance Web Platform",
+        title: "LexiRating.com",
         type: "Web App",
         summary:
-          "Built frontend and database-backed workflows for an insurance website using Next.js and SQL.",
+          "Maintained the Next.js frontend and enhanced website functionality with new features.",
+        tech: ["Next.js", "MongoDB"],
+        link: "https://lexirating.com",
+      },
+      {
+        title: "Cinema Merger Game",
+        type: "Web Simulation",
+        summary:
+          "Developed a business simulation game with a facilitator console and support for virtual gameplay.",
         tech: ["Next.js", "SQL"],
       },
       {
-        title: "Lead Management Mobile App",
-        type: "Mobile App",
-        summary:
-          "Implemented mobile app features for managing leads, including push notifications for timely updates.",
-        tech: ["Ionic", "Angular", "Push Notifications"],
-      },
-      {
-        title: "Real-Time Chat Mobile App",
-        type: "Mobile App",
-        summary:
-          "Developed the Ionic frontend interface for a real-time chat application.",
-        tech: ["Ionic"],
-      },
-      {
-        title: "Company Management Tool",
+        title: "E-karigar Project Management Tool",
         type: "Internal Tool",
         summary:
-          "Contributed to internal operations features in CodeIgniter and handled live deployment on cPanel.",
-        tech: ["CodeIgniter", "cPanel"],
+          "Worked on paid/unpaid leave selection and user/project summary modules.",
+        tech: ["CodeIgniter", "MySQL"],
+      },
+      {
+        title: "Just a Little Om",
+        type: "WordPress Site",
+        summary:
+          "Developed and launched a WordPress website using plugins to deliver the required website functionality.",
+        tech: ["WordPress"],
+        link: "https://justalittleom.com",
       },
     ],
-    note: "Additional delivery: client-facing WordPress website (Yoga studio).",
   },
   {
     company: "Ziion Technology",
-    badge: "6 Months Training · Hands-On Work",
+    badge: "02/2025 - 07/2025 · Internship",
     items: [
-      {
-        title: "Chatbot Interface",
-        type: "Frontend + DB",
-        summary:
-          "Built an interactive chatbot UI integrated with MongoDB for storing and handling conversations.",
-        tech: ["React.js", "MongoDB"],
-      },
       {
         title: "Company Website Frontend",
         type: "Frontend",
         summary:
-          "Contributed responsive UI pages and reusable components for the company website in React.js.",
+          "Contributed to the company website frontend using React.js, building responsive UI pages.",
         tech: ["React.js"],
+      },
+      {
+        title: "Chatbot Interface",
+        type: "Frontend + DB",
+        summary:
+          "Developed an interactive chatbot interface using React.js and MongoDB for storing and managing application data.",
+        tech: ["React.js", "MongoDB"],
       },
     ],
   },
